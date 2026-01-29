@@ -1,0 +1,25 @@
+import http from "http";
+
+http.createServer((request, response) => {
+    const persona = {
+        id: 1,
+        nombre: 'Brandon'
+    }
+    response.setHeader('Content-Disposition','attachment; filename="nombres.csv"');
+    response.writeHead(200,{'content-type':'application/csv'});
+    response.write('id, nombre');
+    response.write('1, Raul');
+    response.write('2, Jose');
+    response.write('3, Esteban');
+    response.write('4, Edmundo');
+    response.write('5, Jimena');
+  
+    
+    response.end();
+}).listen(8080);
+
+console.log("Estamos escuchando el canal 8080");
+
+  //JSON.Stringifi convierte un objeto en una cadena
+    //response.write(JSON.stringify(persona));
+    //console.log(response);
